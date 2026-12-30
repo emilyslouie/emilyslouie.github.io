@@ -438,7 +438,8 @@ addEventListener("keydown", event => {
     return removeItem(item)
   }
   const nudge = { ArrowLeft: [-24, 0], ArrowRight: [24, 0], ArrowUp: [0, -24], ArrowDown: [0, 24] }[event.key]
-  if (!nudge) return
+  // With a modifier held, arrows are browser shortcuts such as Back.
+  if (!nudge || event.metaKey || event.ctrlKey || event.altKey) return
   event.preventDefault()
   if (item) {
     const pos = offsets.get(item)
@@ -478,15 +479,15 @@ function dragOut(button, makeElement, onTap) {
       }
     }
     const end = () => {
+      element?.classList.remove("held")
       removeEventListener("pointermove", move)
       removeEventListener("pointerup", up)
       removeEventListener("pointercancel", end)
     }
     const up = ev => {
       end()
-      if (!element) return onTap()
-      element.classList.remove("held")
-      if (overToolbar(ev)) removeItem(element)
+      if (!element) onTap()
+      else if (overToolbar(ev)) removeItem(element)
     }
     addEventListener("pointermove", move)
     addEventListener("pointerup", up)
@@ -555,7 +556,8 @@ const labelTheme = () => {
   themeButton.dataset.tip = label
 }
 function switchTheme() {
-  root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark"
+  // Defined in Base.astro, where it also runs before first paint.
+  window.applyTheme(root.dataset.theme === "dark" ? "light" : "dark")
   try {
     localStorage.setItem("theme", root.dataset.theme)
   } catch {}
