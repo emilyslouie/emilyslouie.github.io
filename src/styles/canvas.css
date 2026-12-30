@@ -86,11 +86,6 @@ html:not(.js) .tray {
   animation: none;
 }
 
-.mover,
-.placed {
-  -webkit-touch-callout: none;
-}
-
 /* Stays over the visible screen however far the world has been panned. */
 .scrim {
   position: absolute;
@@ -106,10 +101,6 @@ html:not(.js) .tray {
 
 .scrim[hidden] {
   display: none;
-}
-
-.slot.open .mover {
-  cursor: default;
 }
 
 .back {
@@ -168,6 +159,7 @@ html:not(.js) .tray {
   left: 0;
   top: 0;
   cursor: grab;
+  -webkit-touch-callout: none;
   transform: translate(var(--x, 0), var(--y, 0)) rotate(var(--r, 0deg)) scale(var(--s, 1));
   transition: scale 0.2s var(--spring);
 }
