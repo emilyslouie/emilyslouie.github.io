@@ -26,8 +26,13 @@ const description = "Emily Louie, engineering at Figma."
       document.documentElement.classList.add("js")
       let saved = null
       try { saved = localStorage.getItem("theme") } catch {}
-      document.documentElement.dataset.theme =
-        saved || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")
+      // The browser bar follows the chosen theme, not only the system one.
+      window.applyTheme = theme => {
+        document.documentElement.dataset.theme = theme
+        for (const meta of document.querySelectorAll("meta[name=theme-color]"))
+          meta.content = theme === "dark" ? "#17151e" : "#f8f5fb"
+      }
+      applyTheme(saved || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"))
     </script>
   </head>
   <body>
