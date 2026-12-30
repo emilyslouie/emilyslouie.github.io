@@ -115,8 +115,7 @@ h1 {
   font: 500 0.8125rem var(--mono);
 }
 
-.links a,
-.links button {
+.links a {
   min-height: 40px;
   display: inline-flex;
   align-items: center;
@@ -129,8 +128,7 @@ h1 {
   cursor: pointer;
 }
 
-.links a:hover,
-.links button:hover {
+.links a:hover {
   color: var(--accent);
 }
 
@@ -181,7 +179,6 @@ main {
 }
 
 .mover.held {
-  z-index: 40;
   cursor: grabbing;
   transition: scale 0.2s var(--spring);
 }
@@ -366,9 +363,7 @@ h3 {
 }
 
 /* Links: underline on hover, and a small arrow on anything that leaves the site. */
-a:hover,
-.links a:hover,
-.go:hover {
+a:hover {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
@@ -387,11 +382,6 @@ a[href^="http"]::after {
 }
 
 /* Art loops */
-@keyframes frames {
-  0%, 12% { transform: translateX(0); }
-  50%, 62% { transform: translateX(-74px); }
-  100% { transform: translateX(0); }
-}
 @keyframes ease-along {
   0%, 8% { offset-distance: 0%; }
   72%, 100% { offset-distance: 100%; }
@@ -420,10 +410,6 @@ a[href^="http"]::after {
   72% { opacity: 1; }
   100% { opacity: 0.34; }
 }
-@keyframes route {
-  0% { stroke-dashoffset: 1; }
-  70%, 100% { stroke-dashoffset: 0; }
-}
 @keyframes hop {
   0%, 20% { opacity: 0.34; }
   30%, 85% { opacity: 1; }
@@ -435,7 +421,6 @@ a[href^="http"]::after {
   60% { opacity: 0.34; }
 }
 
-.a-frames { animation: frames 5s ease-in-out infinite; }
 .a-ease {
   offset-path: path("M24 138C96 138 92 28 216 28");
   animation: ease-along 3s cubic-bezier(0.6, 0, 0.2, 1) infinite;
@@ -469,7 +454,7 @@ a[href^="http"]::after {
 .s-narrow { opacity: clamp(0, (-100 - var(--pull)) / 6, 1); }
 .a-wave { opacity: 0; animation: wave 1.8s ease-out infinite; }
 .a-buzz { opacity: 0.34; animation: buzz 1.8s ease-out infinite; }
-.a-route { stroke-dasharray: 1; animation: route 3.6s ease-in-out infinite; }
+.a-route { stroke-dasharray: 1; animation: draw 3.6s ease-in-out infinite; }
 .a-hop { opacity: 0.34; animation: hop 3.6s ease-in-out infinite; }
 
 /* Not found */
@@ -477,10 +462,6 @@ a[href^="http"]::after {
   display: grid;
   gap: 8px;
   padding-block: 30vh;
-}
-
-.lost h1 {
-  color: var(--ink);
 }
 
 /* Off the clock: sticky notes under the cards, in the cards' own colours and line style. */
